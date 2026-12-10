@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+.env*
+
+# Keep installed third-party skills as distributed upstream.
+.agents/

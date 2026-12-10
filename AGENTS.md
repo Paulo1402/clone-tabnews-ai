@@ -15,6 +15,9 @@ The home page is under construction and displays the official site's post count.
 - `app/layout.js`: root layout, metadata, and `pt-BR` language setting.
 - `app/globals.css`: global styles and responsive rules.
 - `README.md`: project overview.
+- `eslint.config.mjs`: ESLint flat config with Next.js Core Web Vitals rules.
+- `.prettierrc.json`: Prettier formatting options.
+- `.prettierignore`: generated files and installed third-party skills excluded from formatting.
 
 ## Commands
 
@@ -22,10 +25,15 @@ The home page is under construction and displays the official site's post count.
 - `npm run dev`: start the development server at `http://localhost:3000`
   (the port may change if it is already in use).
 - `npm run build`: generate and validate the production build.
+- `npm run lint`: check JavaScript and JSX with ESLint.
+- `npm run lint:fix`: apply available ESLint fixes.
+- `npm run format`: format project files with Prettier.
+- `npm run format:check`: check formatting without changing files.
 - `npm start`: start the production server after building.
 - `git diff --check`: check the diff for whitespace errors.
 
-No lint or automated test commands are currently configured.
+No automated test commands are currently configured.
+Next.js 16 does not run ESLint during builds; run lint separately.
 Development and build commands both use `.next/`; avoid running them simultaneously
 in the same checkout.
 
@@ -60,7 +68,7 @@ in the same checkout.
 
 ## Validation and delivery
 
-- For code changes, run `npm run build` and `git diff --check`.
+- For code changes, run `npm run format:check`, `npm run lint`, `npm run build`, and `git diff --check`.
 - For visual changes, check the page on small and large screens when a browser is
   available; state when this check has not been performed.
 - For integration changes, verify both valid responses and the failure state.
