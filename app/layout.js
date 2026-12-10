@@ -1,11 +1,14 @@
+import "./globals.css";
+
 export const metadata = {
-  title: "Sample site",
-  description: "A minimal Next.js sample site.",
+  title: "TabNews Clone — Em construção",
+  description:
+    "Um projeto de reconstrução do TabNews, feito para aprender construindo. Acompanhe o início dessa jornada.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body>{children}</body>
     </html>
   );

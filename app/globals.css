@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --ink: #202b35;
+  --muted: #697078;
+  --accent: #b74a2b;
+  --line: #deded6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+.site-shell { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
+.site-header { min-height: 108px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; text-decoration: none; letter-spacing: -.8px; }
+.brand-icon { width: 35px; height: 35px; display: grid; place-content: center; grid-auto-flow: column; border-radius: 7px; background: var(--ink); color: var(--paper); font-family: monospace; font-size: 22px; letter-spacing: -4px; padding-right: 4px; }
+.brand-icon span { color: #e6a682; }
+.brand-suffix { font-weight: 400; color: var(--muted); }
+.project-label, .eyebrow, .status, .art-caption, .art-baseline { font-family: monospace; font-size: 10px; letter-spacing: 1.4px; }
+.project-label { color: var(--muted); }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; padding: 90px 0 83px; }
+.status { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #e5d6c5; background: #f1ebe1; color: #8b4a28; border-radius: 4px; padding: 9px 11px; font-weight: 700; }
+.status > span { width: 6px; height: 6px; background: #bc6e35; border-radius: 50%; }
+h1 { font-size: clamp(42px, 4.7vw, 61px); font-weight: 700; letter-spacing: -2.8px; line-height: 1.08; margin: 25px 0; }
+h1 > span { color: var(--accent); }
+.intro { font-size: 15px; line-height: 1.85; color: var(--muted); margin-bottom: 28px; }
+.official-link { display: inline-flex; align-items: center; gap: 25px; padding: 16px 20px; border-radius: 5px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; transition: background .2s; }
+.official-link:hover { background: #3c4b58; }
+.official-link > span { font-size: 19px; font-weight: 400; }
+.link-note { color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 14px; }
+.construction-art { position: relative; padding: 34px 10px 38px; background-image: radial-gradient(#cccfc9 .8px, transparent .8px); background-size: 18px 18px; }
+.art-caption { display: flex; justify-content: space-between; margin: 0 3px 22px; color: var(--muted); font-size: 9px; }
+.code-window { background: #253039; color: #e3e8e7; border: 1px solid #36424b; border-radius: 8px; box-shadow: 0 18px 40px #202b3518; transform: rotate(-2deg); overflow: hidden; }
+.window-bar { display: flex; align-items: center; gap: 6px; padding: 15px; border-bottom: 1px solid #ffffff10; background: #2b363f; }
+.window-bar > span { width: 7px; height: 7px; border-radius: 50%; background: #a86d5b; }
+.window-bar > span:nth-child(2) { background: #bfa36c; }
+.window-bar > span:nth-child(3) { background: #7b9b8c; }
+.window-bar small { margin-left: auto; color: #b4bdc4; font: 9px monospace; }
+.code-body { padding: 24px 16px 28px; font: 12px/2.05 monospace; }
+.code-body > div { display: flex; min-height: 25px; white-space: nowrap; }
+.code-body i { color: #84929c; font-style: normal; padding-right: 20px; user-select: none; }
+.code-muted { color: #9caab4; }
+.code-body b { color: #d3a58d; font-weight: 400; }
+.code-body em { color: #c2d2ad; font-style: normal; }
+.cursor { display: inline-block; width: 7px; height: 13px; vertical-align: middle; margin-left: 4px; background: #d3a58d; }
+.build-tag { position: relative; width: max-content; margin: -8px -18px 0 auto; padding: 13px 17px; background: #ebaa75; color: #4e3326; font: 11px monospace; transform: rotate(3deg); box-shadow: 0 5px 12px #202b3510; }
+.build-tag > span { margin-right: 8px; }
+.art-baseline { display: flex; justify-content: space-between; margin: 34px 4px 0; font-size: 8px; color: var(--muted); }
+.art-baseline > span { color: #a1a59f; }
+.community { display: flex; justify-content: space-between; align-items: center; gap: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 34px 0; }
+.eyebrow { font-size: 9px; color: var(--muted); }
+h2 { font-size: 20px; letter-spacing: -.5px; margin: 13px 0 10px; }
+.community-description p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0; }
+.post-stat { display: flex; flex-direction: column; border-left: 1px solid var(--line); padding-left: 44px; min-width: 270px; }
+.stat-value { font-size: 43px; font-weight: 700; line-height: 1.1; letter-spacing: -1.8px; font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 12px; margin-top: 7px; }
+.stat-note { color: var(--muted); font-size: 10px; margin-top: 11px; line-height: 1.5; }
+.site-footer { display: flex; justify-content: space-between; gap: 20px; padding: 27px 0 30px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+
+@media (min-width: 1500px) {
+  .hero { padding-top: 110px; padding-bottom: 110px; }
+}
+
+@media (max-width: 900px) {
+  .site-shell { padding: 0 28px; }
+  .hero { gap: 30px; padding: 64px 0; }
+  h1 { font-size: 46px; }
+  .desktop-break { display: none; }
+  .code-body { font-size: 10px; padding-left: 12px; padding-right: 12px; }
+  .code-body i { padding-right: 12px; }
+  .build-tag { margin-right: -8px; }
+  .post-stat { padding-left: 26px; min-width: 235px; }
+}
+
+@media (max-width: 650px) {
+  .site-shell { padding: 0 22px; }
+  .site-header { min-height: 82px; }
+  .brand { font-size: 19px; }
+  .project-label { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 44px 0 38px; gap: 30px; }
+  h1 { font-size: clamp(39px, 10vw, 57px); letter-spacing: -2px; }
+  .intro { font-size: 14px; max-width: 380px; }
+  .link-note { max-width: 280px; }
+  .construction-art { width: 100%; max-width: 420px; justify-self: center; padding-top: 18px; padding-bottom: 10px; }
+  .code-body { font-size: 11px; }
+  .community { align-items: flex-start; flex-direction: column; gap: 27px; padding: 29px 0; }
+  h2 { font-size: 21px; line-height: 1.35; }
+  .eyebrow { font-size: 8px; letter-spacing: 1px; }
+  .post-stat { border-left: 0; padding-left: 0; }
+  .site-footer { flex-direction: column; gap: 6px; padding: 23px 0; }
+}

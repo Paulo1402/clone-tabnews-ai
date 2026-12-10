@@ -1,3 +1,3 @@
 # clone-tabnews-ai
 
-Clone do TabNews desenvolvido no curso.dev IA do Filipe Deschamps
+A TabNews clone developed as part of Filipe Deschamps's curso.dev IA course.
