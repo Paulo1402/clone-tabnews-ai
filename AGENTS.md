@@ -18,6 +18,9 @@ The home page is under construction and displays the official site's post count.
 - `eslint.config.mjs`: ESLint flat config with Next.js Core Web Vitals rules.
 - `.prettierrc.json`: Prettier formatting options.
 - `.prettierignore`: generated files and installed third-party skills excluded from formatting.
+- `.husky/pre-commit`: runs lint-staged before commits.
+- `.lintstagedrc.json`: ESLint and Prettier tasks for staged files.
+- `.github/workflows/code-checks.yml`: ESLint and Prettier checks on pull requests.
 
 ## Commands
 
@@ -27,12 +30,16 @@ The home page is under construction and displays the official site's post count.
 - `npm run build`: generate and validate the production build.
 - `npm run lint`: check JavaScript and JSX with ESLint.
 - `npm run lint:fix`: apply available ESLint fixes.
+- `npm run lint:staged`: run ESLint fixes and Prettier on staged files.
+- `npm run prepare`: install Husky Git hooks (also runs during dependency installation).
 - `npm run format`: format project files with Prettier.
 - `npm run format:check`: check formatting without changing files.
 - `npm start`: start the production server after building.
 - `git diff --check`: check the diff for whitespace errors.
 
 No automated test commands are currently configured.
+The pre-commit hook runs ESLint fixes followed by Prettier on staged JavaScript
+files and Prettier on other supported staged files. Remaining errors block commits.
 Next.js 16 does not run ESLint during builds; run lint separately.
 Development and build commands both use `.next/`; avoid running them simultaneously
 in the same checkout.
