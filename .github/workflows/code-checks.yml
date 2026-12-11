@@ -19,6 +19,8 @@ jobs:
             command: npm run lint
           - name: Prettier
             command: npm run format:check
+          - name: Vitest
+            command: npm test
     env:
       HUSKY: "0"
     steps:
