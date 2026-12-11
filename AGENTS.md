@@ -10,7 +10,8 @@ The home page is under construction and displays the official site's post count.
 
 - Next.js 16 with App Router and React 19.
 - JavaScript with ES modules and JSX; global CSS without a component library.
-- Node.js >= 20.9.0 and npm. Use `package-lock.json` as the lockfile.
+- Node.js 22.12+, 24.x, or 26+ and npm (matching Vitest's supported versions).
+  Node.js 24 is recommended. Use `package-lock.json` as the lockfile.
 - `app/page.js`: home page and server-side post count request.
 - `app/layout.js`: root layout, metadata, and `pt-BR` language setting.
 - `app/globals.css`: global styles and responsive rules.
@@ -20,7 +21,10 @@ The home page is under construction and displays the official site's post count.
 - `.prettierignore`: generated files and installed third-party skills excluded from formatting.
 - `.husky/pre-commit`: runs lint-staged before commits.
 - `.lintstagedrc.json`: ESLint and Prettier tasks for staged files.
-- `.github/workflows/code-checks.yml`: ESLint and Prettier checks on pull requests.
+- `.github/workflows/code-checks.yml`: ESLint, Prettier, and Vitest checks on pull requests.
+- `vitest.config.mjs`: Node.js test environment and production server setup.
+- `tests/global-setup.js`: starts and stops the production app for HTTP tests.
+- `tests/pages.test.js`: home page and missing page HTTP integration tests.
 
 ## Commands
 
@@ -28,6 +32,7 @@ The home page is under construction and displays the official site's post count.
 - `npm run dev`: start the development server at `http://localhost:3000`
   (the port may change if it is already in use).
 - `npm run build`: generate and validate the production build.
+- `npm test`: build the production app and run Vitest HTTP integration tests.
 - `npm run lint`: check JavaScript and JSX with ESLint.
 - `npm run lint:fix`: apply available ESLint fixes.
 - `npm run lint:staged`: run ESLint fixes and Prettier on staged files.
@@ -37,12 +42,13 @@ The home page is under construction and displays the official site's post count.
 - `npm start`: start the production server after building.
 - `git diff --check`: check the diff for whitespace errors.
 
-No automated test commands are currently configured.
+The HTTP tests check the home page status and project label and a nonexistent
+path's 404 status. They do not verify the official TabNews API integration.
 The pre-commit hook runs ESLint fixes followed by Prettier on staged JavaScript
 files and Prettier on other supported staged files. Remaining errors block commits.
 Next.js 16 does not run ESLint during builds; run lint separately.
 Development and build commands both use `.next/`; avoid running them simultaneously
-in the same checkout.
+in the same checkout. This also applies to `npm test`, which builds first.
 
 ## Implementation conventions
 
