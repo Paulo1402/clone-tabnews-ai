@@ -20,6 +20,7 @@ The home page is under construction and displays the official site's post count.
 - `.prettierignore`: generated files and installed third-party skills excluded from formatting.
 - `.husky/pre-commit`: runs lint-staged before commits.
 - `.lintstagedrc.json`: ESLint and Prettier tasks for staged files.
+- `.github/workflows/code-checks.yml`: ESLint and Prettier checks on pull requests.
 
 ## Commands
 

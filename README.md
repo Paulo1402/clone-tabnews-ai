@@ -18,6 +18,10 @@ formatting rules.
 Run `npm run build` separately to validate the production build. Next.js 16 does
 not run ESLint as part of the build.
 
+GitHub Actions runs ESLint and Prettier as separate checks on every pull request
+through `.github/workflows/code-checks.yml`. The workflow uses Node.js 24 and
+`npm ci`, and checks files without applying fixes.
+
 ## Pre-commit hook
 
 Husky 9.1.7 installs the Git hooks through the `prepare` script when you run
