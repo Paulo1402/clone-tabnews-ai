@@ -1,15 +1,9 @@
 import { expect, inject, test } from "vitest";
 import pg from "pg";
+import { getConnectionConfig } from "../infra/database.js";
 
 test("GET /api/v1/status returns live metrics from the real database", async () => {
-  const client = new pg.Client({
-    host: process.env.POSTGRES_HOST || "127.0.0.1",
-    port: Number(process.env.POSTGRES_PORT || 5432),
-    user: process.env.POSTGRES_USER,
-    password: process.env.POSTGRES_PASSWORD,
-    database: process.env.POSTGRES_DB,
-    connectionTimeoutMillis: 3000,
-  });
+  const client = new pg.Client(getConnectionConfig());
 
   try {
     await client.connect();

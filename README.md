@@ -38,9 +38,17 @@ in an existing database. Avoid `down -v` unless you intend to delete its data.
 ## Status API
 
 Start the database, run `npm run dev`, then request `GET /api/v1/status`.
-Next.js loads `.env.development` in development. The endpoint uses `pg` with
+Next.js loads `.env.development` in development. The endpoint uses `pg` and prefers
+`DATABASE_URL` when set, ignoring split credentials. URL connections enable TLS
+with certificate verification by default. Keep Neon's SSL parameters in the URL;
+`sslmode=verify-full` explicitly requires certificate and hostname verification.
+For a local non-TLS URL, explicitly use `sslmode=disable`.
+
+Without `DATABASE_URL`, the endpoint uses
 `POSTGRES_HOST` (defaults to `127.0.0.1`), `POSTGRES_PORT` (defaults to `5432`),
-`POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB`.
+`POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB`. Set `POSTGRES_SSL=true`
+to enable verified TLS with split variables; local Docker connections default
+to no TLS.
 For production, supply these variables in the runtime environment;
 `.env.development` is not loaded by `npm start`.
 

@@ -32,6 +32,7 @@ The home page is under construction and displays the official site's post count.
 - `tests/pages.test.js`: home page and missing page HTTP integration tests.
 - `tests/status.test.js`: status route HTTP E2E test against real PostgreSQL.
 - `tests/status-unit.test.js`: supplemental handler and failure tests with a mocked client.
+- `tests/database-config.test.js`: connection URL precedence and SSL configuration tests.
 
 ## Commands
 
@@ -67,6 +68,11 @@ in the same checkout. This also applies to `npm test`, which builds first.
 
 ## Implementation conventions
 
+- Prefer `DATABASE_URL` over split `POSTGRES_*` credentials when set. URL
+  connections default to verified TLS; preserve SSL options in the connection
+  string. Split variables support `POSTGRES_SSL=true` for verified TLS and
+  default to no TLS for local Docker. Never disable certificate verification
+  as a workaround for cloud connection failures.
 - Keep changes focused on the task and preserve existing work.
 - Follow the code style: two-space indentation, double quotes, and semicolons
   in JavaScript.
