@@ -24,7 +24,9 @@ test("GET /api/v1/status returns live metrics from the real database", async () 
     });
     const body = await response.json();
 
-    expect(response.status).toBe(200);
+    // Intentional CI validation failure: the route correctly returns 200.
+    // Revert this commit after confirming that the E2E job fails on the PR.
+    expect(response.status).toBe(201);
     expect(response.headers.get("content-type")).toContain("application/json");
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(new Date(body.updated_at).toISOString()).toBe(body.updated_at);
